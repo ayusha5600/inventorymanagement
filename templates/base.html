@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Inventory Management System{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <div class="container-fluid">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-boxes"></i> IMS</h2>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="/" class="nav-link" data-page="dashboard"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+                <li><a href="#" class="nav-link" data-page="products"><i class="fas fa-cube"></i> Products</a></li>
+                <li><a href="#" class="nav-link" data-page="sales"><i class="fas fa-receipt"></i> Sales</a></li>
+                <li><a href="#" class="nav-link" data-page="reports"><i class="fas fa-file-pdf"></i> Reports</a></li>
+                <li><a href="#" class="nav-link" data-page="settings"><i class="fas fa-cog"></i> Settings</a></li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <div class="topbar">
+                <h1 id="page-title">{% block page_title %}Dashboard{% endblock %}</h1>
+                <div class="user-menu">
+                    <span class="time" id="current-time"></span>
+                </div>
+            </div>
+
+            <div class="content-area">
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+    </div>
+
+    <!-- jQuery for easier DOM manipulation and AJAX -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+
+    <script>
+        // Update current time
+        function updateTime() {
+            const now = new Date();
+            document.getElementById('current-time').textContent = now.toLocaleTimeString();
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+    </script>
+</body>
+</html>

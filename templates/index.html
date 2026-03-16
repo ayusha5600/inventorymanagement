@@ -1,0 +1,326 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div id="dashboard-page" class="page-content">
+    <div class="dashboard-grid">
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-boxes"></i></div>
+            <div class="stat-content">
+                <div class="stat-label">Total Products</div>
+                <div class="stat-value" id="total-products">0</div>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-dollar-sign"></i></div>
+            <div class="stat-content">
+                <div class="stat-label">Inventory Value</div>
+                <div class="stat-value" id="inventory-value">$0.00</div>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-chart-bar"></i></div>
+            <div class="stat-content">
+                <div class="stat-label">Today's Sales</div>
+                <div class="stat-value" id="today-sales">$0.00</div>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+            <div class="stat-content">
+                <div class="stat-label">Weekly Sales</div>
+                <div class="stat-value" id="weekly-sales">$0.00</div>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-calendar"></i></div>
+            <div class="stat-content">
+                <div class="stat-label">Monthly Sales</div>
+                <div class="stat-value" id="monthly-sales">$0.00</div>
+            </div>
+        </div>
+
+        <div class="stat-card alert-card">
+            <div class="stat-icon"><i class="fas fa-exclamation-triangle"></i></div>
+            <div class="stat-content">
+                <div class="stat-label">Low Stock Items</div>
+                <div class="stat-value" id="low-stock-count">0</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-section">
+        <h3>Low Stock Alerts</h3>
+        <div id="low-stock-list" class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Product Name</th>
+                        <th>Current Stock</th>
+                    </tr>
+                </thead>
+                <tbody id="low-stock-tbody">
+                    <tr><td colspan="2" class="text-center">No low stock items</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div id="products-page" class="page-content" style="display:none;">
+    <div class="page-header">
+        <h2>Product Management</h2>
+        <button class="btn btn-primary" id="add-product-btn"><i class="fas fa-plus"></i> Add Product</button>
+    </div>
+
+    <div class="filter-section">
+        <input type="text" id="search-product" placeholder="Search product...">
+        <select id="filter-category" class="filter-select">
+            <option value="">All Categories</option>
+        </select>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table" id="products-table">
+            <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Cost Price</th>
+                    <th>Selling Price</th>
+                    <th>Quantity</th>
+                    <th>Stock Value</th>
+                    <th>Supplier</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="products-tbody">
+            </tbody>
+        </table>
+    </div>
+
+    <div class="pagination" id="products-pagination"></div>
+</div>
+
+<div id="sales-page" class="page-content" style="display:none;">
+    <div class="page-header">
+        <h2>Sales & Invoicing</h2>
+        <button class="btn btn-primary" id="new-sale-btn"><i class="fas fa-plus"></i> New Sale</button>
+    </div>
+
+    <div class="filter-section">
+        <input type="date" id="sale-start-date">
+        <input type="date" id="sale-end-date">
+        <button class="btn btn-secondary" id="filter-sales-btn">Filter</button>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table" id="sales-table">
+            <thead>
+                <tr>
+                    <th>Invoice #</th>
+                    <th>Date</th>
+                    <th>Customer</th>
+                    <th>Items</th>
+                    <th>Total Amount</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="sales-tbody">
+            </tbody>
+        </table>
+    </div>
+
+    <div class="pagination" id="sales-pagination"></div>
+</div>
+
+<div id="reports-page" class="page-content" style="display:none;">
+    <div class="page-header">
+        <h2>Reports</h2>
+    </div>
+
+    <div class="reports-grid">
+        <div class="report-card">
+            <h3><i class="fas fa-cubes"></i> Inventory Report</h3>
+            <p>View all products and stock values</p>
+            <button class="btn btn-primary" onclick="generateInventoryReport()">Generate PDF</button>
+        </div>
+
+        <div class="report-card">
+            <h3><i class="fas fa-download"></i> Export Inventory</h3>
+            <p>Download inventory as CSV</p>
+            <button class="btn btn-secondary" onclick="exportInventoryCSV()">Export CSV</button>
+        </div>
+
+        <div class="report-card">
+            <h3><i class="fas fa-chart-bar"></i> Daily Sales Report</h3>
+            <p>Sales report for today</p>
+            <button class="btn btn-primary" onclick="generateSalesReport('daily')">Generate PDF</button>
+        </div>
+
+        <div class="report-card">
+            <h3><i class="fas fa-chart-line"></i> Weekly Sales Report</h3>
+            <p>Sales report for last 7 days</p>
+            <button class="btn btn-primary" onclick="generateSalesReport('weekly')">Generate PDF</button>
+        </div>
+
+        <div class="report-card">
+            <h3><i class="fas fa-calendar"></i> Monthly Sales Report</h3>
+            <p>Sales report for last 30 days</p>
+            <button class="btn btn-primary" onclick="generateSalesReport('monthly')">Generate PDF</button>
+        </div>
+
+        <div class="report-card">
+            <h3><i class="fas fa-download"></i> Export Sales</h3>
+            <p>Download sales as CSV</p>
+            <button class="btn btn-secondary" onclick="exportSalesCSV()">Export CSV</button>
+        </div>
+    </div>
+</div>
+
+<div id="settings-page" class="page-content" style="display:none;">
+    <div class="page-header">
+        <h2>Settings</h2>
+    </div>
+
+    <div class="settings-section">
+        <h3>Company Letterpad</h3>
+        <p>Upload a PDF letterpad to be used as background for invoices and reports</p>
+        
+        <div id="letterpad-status" class="status-message" style="display:none;"></div>
+        
+        <div class="upload-area" id="letterpad-upload">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <p>Drag and drop PDF here or click to select</p>
+            <input type="file" id="letterpad-file" accept=".pdf" style="display:none;">
+        </div>
+
+        <div id="letterpad-info" style="margin-top: 20px;"></div>
+    </div>
+</div>
+
+<!-- Modals -->
+<div id="product-modal" class="modal" style="display:none;">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="modal-title">Add Product</h2>
+            <button class="modal-close" onclick="closeProductModal()">×</button>
+        </div>
+        <div class="modal-body">
+            <form id="product-form">
+                <div class="form-group">
+                    <label>Product Name *</label>
+                    <input type="text" id="product-name" required>
+                </div>
+                <div class="form-group">
+                    <label>Product Code *</label>
+                    <input type="text" id="product-code" required>
+                </div>
+                <div class="form-group">
+                    <label>Category *</label>
+                    <input type="text" id="product-category" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Cost Price *</label>
+                        <input type="number" id="product-cost-price" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Selling Price *</label>
+                        <input type="number" id="product-selling-price" step="0.01" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Quantity</label>
+                        <input type="number" id="product-quantity" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Supplier</label>
+                        <input type="text" id="product-supplier">
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="closeProductModal()">Cancel</button>
+            <button class="btn btn-primary" id="save-product-btn">Save Product</button>
+        </div>
+    </div>
+</div>
+
+<div id="sale-modal" class="modal" style="display:none;">
+    <div class="modal-content modal-large">
+        <div class="modal-header">
+            <h2>Create Sale</h2>
+            <button class="modal-close" onclick="closeSaleModal()">×</button>
+        </div>
+        <div class="modal-body">
+            <form id="sale-form">
+                <div class="form-group">
+                    <label>Customer Name *</label>
+                    <input type="text" id="customer-name" required>
+                </div>
+
+                <h3>Items</h3>
+                <div class="sale-items-section">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Product *</label>
+                            <select id="sale-product-select" required>
+                                <option value="">Select Product</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Quantity *</label>
+                            <input type="number" id="sale-quantity" value="1" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Unit Price *</label>
+                            <input type="number" id="sale-unit-price" step="0.01" required disabled>
+                        </div>
+                        <button type="button" class="btn btn-secondary" id="add-sale-item-btn">Add Item</button>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Quantity</th>
+                                <th>Unit Price</th>
+                                <th>Total</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sale-items-table">
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="sale-total">
+                    <h3>Total: $<span id="sale-total">0.00</span></h3>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="closeSaleModal()">Cancel</button>
+            <button class="btn btn-primary" id="save-sale-btn">Complete Sale</button>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+<script src="{{ url_for('static', filename='js/products.js') }}"></script>
+<script src="{{ url_for('static', filename='js/sales.js') }}"></script>
+<script src="{{ url_for('static', filename='js/reports.js') }}"></script>
+<script src="{{ url_for('static', filename='js/settings.js') }}"></script>
+{% endblock %}

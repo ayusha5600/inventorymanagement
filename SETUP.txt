@@ -1,0 +1,57 @@
+INVENTORY MANAGEMENT SYSTEM - QUICK START
+==========================================
+
+BEFORE RUNNING:
+1. Make sure Python 3.7+ is installed
+   - Open Command Prompt and type: python --version
+   - If not installed, download from python.org
+
+INSTALLATION (One-time setup):
+1. Open Command Prompt
+2. Navigate to this folder:
+   cd C:\Users\YourName\Downloads\inventory management
+3. Install dependencies:
+   pip install flask flask-sqlalchemy reportlab
+
+RUNNING THE APPLICATION:
+1. Open Command Prompt in this folder
+2. Run: python app.py
+3. Wait for output saying "Running on http://localhost:5000"
+4. Open your browser and go to: http://localhost:5000
+
+STOPPING THE APPLICATION:
+- Press Ctrl+C in the Command Prompt window
+
+TO RUN AGAIN:
+- Just run "python app.py" again
+- No installation needed after first setup
+
+FEATURES:
+✓ Dashboard with sales metrics
+✓ Product management (add, edit, delete)
+✓ Sales invoicing system
+✓ PDF invoice generation
+✓ Inventory and sales reports
+✓ CSV export
+✓ Search and filters
+✓ Responsive design (works on mobile too)
+
+FIRST TIME TIPS:
+1. Go to Settings and upload your company letterpad PDF
+2. Add some products in the Products section
+3. Try creating a sale in the Sales section
+4. Generate reports from the Reports section
+
+DATABASE:
+- All data is saved in inventory.db (auto-created)
+- Database file is in this folder
+- To reset, just delete inventory.db and restart
+
+TROUBLESHOOTING:
+- Port error? Change port 5000 to 5001 in app.py
+- Module error? Reinstall: pip install flask flask-sqlalchemy reportlab
+- Permission error? Run Command Prompt as Administrator
+
+For detailed instructions, see README.md
+
+Happy managing! 📦
