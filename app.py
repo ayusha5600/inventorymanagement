@@ -667,4 +667,7 @@ def server_error(error):
 if __name__ == '__main__':
     with app.app_context():
         db.create_all()
-    app.run(debug=True, host='localhost', port=5000)
+    
+    # Listen to PORT environment variable for Render deployment
+    port = int(os.environ.get("PORT", 10000))
+    app.run(debug=False, host='0.0.0.0', port=port)
